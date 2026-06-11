@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — To-Do List</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">✦</span>
+          <span class="logo-text">TaskFlow</span>
+        </div>
+        <p class="tagline">Stay focused. Get things done.</p>
+      </div>
+    </header>
+
+    <!-- Main card -->
+    <main class="app-card">
+
+      <!-- Input area -->
+      <div class="input-section">
+        <div class="input-group">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="Add a new task…"
+            maxlength="200"
+            autocomplete="off"
+          />
+          <button id="addBtn" class="add-btn" aria-label="Add task">
+            <span class="btn-icon">+</span>
+            <span class="btn-label">Add</span>
+          </button>
+        </div>
+        <div class="input-meta">
+          <span id="charCount" class="char-count">0 / 200</span>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="filter-bar" role="tablist" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="stats-bar">
+        <span id="taskStats" class="task-stats">0 tasks</span>
+        <button id="clearCompletedBtn" class="clear-btn" aria-label="Clear completed tasks">
+          Clear completed
+        </button>
+      </div>
+
+      <!-- Task list -->
+      <ul id="taskList" class="task-list" role="list" aria-label="Task list">
+        <!-- Tasks injected here by JS -->
+      </ul>
+
+      <!-- Empty state -->
+      <div id="emptyState" class="empty-state" aria-live="polite">
+        <div class="empty-icon">📋</div>
+        <p class="empty-title">No tasks here</p>
+        <p class="empty-sub">Add something above to get started.</p>
+      </div>
+
+    </main>
+
+    <footer class="app-footer">
+      <p>Data saved locally in your browser · Built with vanilla JS</p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
